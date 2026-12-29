@@ -1,0 +1,35 @@
+@use 'variables' as *;
+
+.footer {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1.2fr;
+  gap: 40px;
+  padding-bottom: 20px;
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: $bp-sm) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  h4 {
+    font-family: $sans;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 14px;
+  }
+
+  p {
+    font-size: 13px;
+    color: $grey;
+    margin: 0 0 12px;
+    line-height: 1.7;
+  }
+
+  .powered a {
+    text-decoration: underline;
+  }
+}

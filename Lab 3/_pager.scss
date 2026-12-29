@@ -1,0 +1,27 @@
+@use 'variables' as *;
+
+.pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 44px 0 40px;
+
+  a {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: $ink;
+  }
+
+  .pager-num {
+    &.is-active {
+      background: $black;
+      color: $white;
+    }
+  }
+}

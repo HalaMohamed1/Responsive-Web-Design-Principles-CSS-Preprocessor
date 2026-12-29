@@ -1,0 +1,33 @@
+@use 'variables' as *;
+
+.topbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  max-width: 1120px;
+  margin: auto;
+  padding: 18px 24px;
+
+  .icon-btn {
+    justify-self: start;
+    background: none;
+    border: 0;
+    font-size: 20px;
+    padding: 6px 10px;
+    margin-top: -5px;
+    color: $black;
+  }
+
+  .brand {
+    font-family: $serif;
+    font-size: 17px;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  .mail {
+    justify-self: end;
+    font-size: 14px;
+    color: $black;
+    opacity: 0.7;
+  }
+}
