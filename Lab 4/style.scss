@@ -1,0 +1,80 @@
+@use "sass:math";
+@use "sass:list";
+
+@mixin isPhone {
+  @media (min-width: 321px) and (max-width: 480px) {
+    @content;
+  }
+}
+
+@mixin isLaptop {
+  @media (min-width: 769px) and (max-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin isDesktop {
+  @media (min-width: 1025px) {
+    @content;
+  }
+}
+
+/* @function random-color() {
+  @return rgb(math.random(256) - 1, math.random(256) - 1, math.random(256) - 1);
+}
+ 
+$c1: random-color();
+$c2: random-color();
+$c3: random-color(); */
+
+
+$flag-colors: red, white, black, green;
+
+@function random-flag-color() {
+   @return list.nth($flag-colors, math.random(list.length($flag-colors)));
+}
+$c1: random-flag-color();
+$c2: random-flag-color();
+$c3: random-flag-color();
+
+
+
+@for $i from 1 through 6 {
+  .fs-#{$i} {
+    font-size: 12px + ($i * 4px);
+  }
+}
+
+body {
+  font-family: Georgia, serif;
+  margin: 0;
+  padding: 24px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, $c1, $c2, $c3);
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+
+  @include isPhone {
+    grid-template-columns: 1fr;
+  }
+
+  @include isLaptop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include isDesktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  border: 1px solid black;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+
